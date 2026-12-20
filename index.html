@@ -10,16 +10,20 @@
 <body>
 
 <header class="topbar">
-  <div class="brand">🔤 <span>ABC <em>Learning Games for Kids</em></span></div>
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-route="home">🏠 Home</button>
-    <button class="tab" data-route="pronounce">🔊 Pronounce</button>
-    <button class="tab" data-route="spell">✏️ Spell</button>
-    <button class="tab" data-route="practice">🎮 Practice</button>
-    <button class="tab" data-route="explorer">🔍 Word Explorer</button>
+  <div class="topbar-row">
+    <div class="brand">🔤 <span>ABC <em>Learning Games for Kids</em></span></div>
+    <div class="topbar-tools">
+      <div class="star-badge" title="Your stars">⭐ <span id="starCount">0</span></div>
+      <button class="vc-btn" id="vcBtn" hidden>🎙️</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Main navigation">
+    <button class="tab active" data-route="home"><span class="tab-ico">🏠</span><span class="tab-lbl">Home</span></button>
+    <button class="tab" data-route="pronounce"><span class="tab-ico">🔊</span><span class="tab-lbl">Pronounce</span></button>
+    <button class="tab" data-route="spell"><span class="tab-ico">✏️</span><span class="tab-lbl">Spell</span></button>
+    <button class="tab" data-route="practice"><span class="tab-ico">🎮</span><span class="tab-lbl">Practice</span></button>
+    <button class="tab" data-route="explorer"><span class="tab-ico">🔍</span><span class="tab-lbl">Word Explorer</span></button>
   </nav>
-  <div class="star-badge" title="Your stars">⭐ <span id="starCount">0</span></div>
-  <button class="vc-btn" id="vcBtn" hidden>🎙️</button>
 </header>
 
 <main>
