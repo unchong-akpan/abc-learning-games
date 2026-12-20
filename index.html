@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC: Learning Games for Kids — Learn it. Say it. Spell it.</title>
+<meta name="description" content="A friendly English pronunciation and spelling practice app for children and beginners.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🔤 <span>ABC <em>Learning Games for Kids</em></span></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-route="home">🏠 Home</button>
+    <button class="tab" data-route="pronounce">🔊 Pronounce</button>
+    <button class="tab" data-route="spell">✏️ Spell</button>
+    <button class="tab" data-route="practice">🎮 Practice</button>
+    <button class="tab" data-route="explorer">🔍 Word Explorer</button>
+  </nav>
+  <div class="star-badge" title="Your stars">⭐ <span id="starCount">0</span></div>
+  <button class="vc-btn" id="vcBtn" hidden>🎙️</button>
+</header>
+
+<main>
+
+  <!-- ======================= HOME ======================= -->
+  <section class="view active" data-view="home">
+    <div class="hero">
+      <h1>Learn it. Say it. Spell it.<br><span>Understand it.</span></h1>
+      <p>A friendly place to practise English pronunciation, spelling and meaning —
+         for children, beginners, and teachers to use in class too.</p>
+    </div>
+
+    <div class="card wotd">
+      <div class="card-title">🌟 Word of the day</div>
+      <div class="wotd-word" id="wotdWord">beautiful</div>
+      <div class="syl" id="wotdSyl">beau-ti-ful</div>
+      <p class="meaning" id="wotdMeaning"></p>
+      <div class="btn-row">
+        <button class="btn primary" id="wotdHear">🔊 Hear it</button>
+        <button class="btn" id="wotdSlow">🐢 Hear slowly</button>
+        <button class="btn" id="wotdExplore">🔍 Explore this word</button>
+      </div>
+    </div>
+
+    <div class="grid quick">
+      <button class="quick-card" data-route="pronounce">🔊<b>Pronounce</b><span>Type any word and hear it</span></button>
+      <button class="quick-card" data-route="spell">✏️<b>Spell</b><span>Practise writing words</span></button>
+      <button class="quick-card" data-route="practice">🎮<b>Practice</b><span>Fun listening quizzes</span></button>
+      <button class="quick-card" data-route="explorer">🔍<b>Word Explorer</b><span>Meaning, syllables, examples</span></button>
+    </div>
+
+    <h2 class="section-title">Pick a level — or jump anywhere you like</h2>
+    <div class="grid levels">
+      <button class="level-card lv1" data-level="1">
+        <span class="lv-tag">Level 1</span>
+        <b>Beginner</b>
+        <span class="lv-desc">Letters &amp; simple words — cat, sun, run, milk</span>
+      </button>
+      <button class="level-card lv2" data-level="2">
+        <span class="lv-tag">Level 2</span>
+        <b>Intermediate</b>
+        <span class="lv-desc">Reading &amp; spelling — water, rabbit, before</span>
+      </button>
+      <button class="level-card lv3" data-level="3">
+        <span class="lv-tag">Level 3</span>
+        <b>Advanced</b>
+        <span class="lv-desc">Difficult words, names &amp; places — February, Mississippi</span>
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">⭐ <b id="statStars">0</b><span>stars earned</span></div>
+      <div class="stat">📚 <b id="statWords">0</b><span>words practised</span></div>
+      <div class="stat">✅ <b id="statCorrect">0</b><span>correct answers</span></div>
+    </div>
+
+    <p class="foot-note">Works offline for the built-in word list. Word Explorer looks up extra
+      words online when the internet is available.</p>
+  </section>
+
+  <!-- ======================= PRONOUNCE ======================= -->
+  <section class="view" data-view="pronounce">
+    <h2 class="section-title">🔊 Pronounce any word</h2>
+    <p class="lead">Type a word, a name or a place — press <b>Hear it</b> and listen.
+      Try it slow if it is a long word.</p>
+
+    <div class="card">
+      <div class="input-row">
+        <input id="pInput" type="text" placeholder="Type any word… e.g. beautiful" autocomplete="off">
+        <button class="btn primary" id="pGo">🔊 Hear it</button>
+      </div>
+      <div class="voice-row">
+        <label for="pAccent">🌍 Accent</label>
+        <select id="pAccent" title="Accent for the voice and the microphone"></select>
+      </div>
+      <div class="voice-row">
+        <label for="pVoice">🗣 Voice</label>
+        <select id="pVoice" title="Choose the voice you like best"></select>
+        <span class="voice-hint" id="pVoiceHint"></span>
+      </div>
+      <div class="chips" id="pChips"></div>
+      <p class="hint" id="pMicNote"></p>
+    </div>
+
+    <div class="card result" id="pResult" hidden>
+      <div class="result-word" id="pWord"></div>
+      <div class="syl" id="pSyl"></div>
+      <div class="letters" id="pLetters"></div>
+      <p class="meaning" id="pMeaning"></p>
+      <p class="example" id="pExample"></p>
+      <p class="note" id="pNote"></p>
+      <div class="btn-row">
+        <button class="btn primary" id="pHear">🔊 Hear it</button>
+        <button class="btn" id="pSlow">🐢 Hear slowly</button>
+        <button class="btn" id="pSpellOut">🔤 Spell it letter by letter</button>
+        <button class="btn mic" id="pMic">🎤 Say it</button>
+        <button class="btn" id="pReal">🎬 Hear real people say it</button>
+        <button class="btn" id="pToSpell">✏️ Practise spelling it</button>
+      </div>
+
+      <div class="mic-box" id="micBox" hidden>
+        <div class="mic-status" id="micStatus"></div>
+        <div class="mic-pct" id="micPct"></div>
+        <div class="mic-bar"><span id="micFill"></span></div>
+        <div class="mic-msg" id="micMsg"></div>
+        <div class="mic-heard" id="micHeard"></div>
+        <div class="mic-letter-row" id="micDiff" hidden></div>
+        <div class="mic-syls" id="micSyls" hidden></div>
+        <div class="mic-tip" id="micTip"></div>
+        <div class="btn-row center">
+          <button class="btn mic" id="pMicAgain">🎤 Try again</button>
+          <button class="btn" id="pMicHear">🔊 Hear it again</button>
+          <button class="btn" id="pMicSyl">🔈 Syllable by syllable</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 Letter sounds</div>
+      <p class="hint">Tap a letter to hear its pure sound — then blend the sounds
+        into a short word. Short vowels (a as in apple), clipped stops (b, not “buh”),
+        held sounds (mmm, sss).</p>
+      <div class="letter-grid" id="letterGrid"></div>
+      <div class="blend-row">
+        <input id="blendInput" type="text" placeholder="Short word, e.g. at" maxlength="10" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="btn primary" id="blendGo">🔈 Sound it out</button>
+      </div>
+      <div class="chips" id="blendChips"></div>
+      <p class="rv-credit">Pure-sound clips: CC0 “Open Letter Sounds” (US English).
+        Sound sequence follows the FCRR phonics guidance: clipped stops (no “uh”),
+        held continuous sounds, short vowels.</p>
+    </div>
+
+    <div class="card rv-card" id="rvCard" hidden>
+      <div class="card-title">🎬 Real people saying <span id="rvWord"></span></div>
+      <div class="rv-status" id="rvStatus"></div>
+      <div class="rv-widget" id="rvWidget"></div>
+      <div class="rv-controls">
+        <button class="btn" id="rvPrev">◀ Previous clip</button>
+        <button class="btn" id="rvReplay">🔁 Replay</button>
+        <button class="btn" id="rvNext">Next clip ▶</button>
+        <button class="btn" id="rvSlow">🐢 Slower</button>
+        <button class="btn" id="rvNormal">▶ Normal speed</button>
+        <span class="rv-count" id="rvCount"></span>
+      </div>
+      <p class="rv-credit">Clips from YouTube · Powered by
+        <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish.com</a> ·
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> ·
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></p>
+    </div>
+  </section>
+
+  <!-- ======================= SPELL ======================= -->
+  <section class="view" data-view="spell">
+    <h2 class="section-title">✏️ Spelling practice</h2>
+    <p class="lead">Hear the word, then type how it is spelled. Mistakes are welcome —
+      that is how we learn!</p>
+
+    <div class="controls">
+      <div class="chip-row" id="spellModes">
+        <button class="chip active" data-mode="see">👀 See &amp; type</button>
+        <button class="chip" data-mode="hear">👂 Hear &amp; type</button>
+        <button class="chip" data-mode="blanks">🧩 Fill the blanks</button>
+      </div>
+      <div class="chip-row" id="spellLevels">
+        <button class="chip active" data-level="0">All words</button>
+        <button class="chip" data-level="1">Level 1</button>
+        <button class="chip" data-level="2">Level 2</button>
+        <button class="chip" data-level="3">Level 3</button>
+      </div>
+    </div>
+
+    <div class="card game">
+      <div class="round-info">
+        <span id="sRound">Round 1</span>
+        <span id="sScore">⭐ 0 this session</span>
+      </div>
+      <div class="s-prompt" id="sPrompt">cat</div>
+      <button class="btn big" id="sHear">🔊 Hear the word</button>
+      <div class="feedback" id="sFeedback"></div>
+      <div class="input-row">
+        <input id="sInput" type="text" placeholder="Type the word here…" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="btn primary" id="sCheck">Check ✓</button>
+        <button class="btn" id="sNext">Next →</button>
+      </div>
+      <div class="btn-row center">
+        <button class="btn mic" id="sMic">🎤 Say it instead of typing</button>
+      </div>
+      <p class="hint" id="sHint"></p>
+    </div>
+  </section>
+
+  <!-- ======================= PRACTICE ======================= -->
+  <section class="view" data-view="practice">
+    <h2 class="section-title">🎮 Listen and choose</h2>
+    <p class="lead">Listen to the word, then pick the correct spelling. Ten questions a round!</p>
+
+    <div class="controls">
+      <div class="chip-row" id="pracLevels">
+        <button class="chip active" data-level="0">All words</button>
+        <button class="chip" data-level="1">Level 1</button>
+        <button class="chip" data-level="2">Level 2</button>
+        <button class="chip" data-level="3">Level 3</button>
+      </div>
+    </div>
+
+    <div class="card game">
+      <div class="round-info">
+        <span id="qProgress">Question 1 / 10</span>
+        <span id="qScore">Score: 0</span>
+      </div>
+      <button class="audio-btn" id="qAudio" title="Play the word again">🔊</button>
+      <div class="q-hint">Listen, then choose the correct spelling.</div>
+      <div class="q-options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <div class="btn-row center">
+        <button class="btn primary" id="qNext" disabled>Next question →</button>
+        <button class="btn" id="qRestart">🔄 New round</button>
+      </div>
+      <div class="q-answer" id="qAnswer"></div>
+    </div>
+  </section>
+
+  <!-- ======================= EXPLORER ======================= -->
+  <section class="view" data-view="explorer">
+    <h2 class="section-title">🔍 Word Explorer</h2>
+    <p class="lead">Discover any word: how it is said, how many syllables it has,
+      what it means, and how to use it in a sentence.</p>
+
+    <div class="card">
+      <div class="input-row">
+        <input id="xInput" type="text" placeholder="Search a word… e.g. pronunciation" autocomplete="off">
+        <button class="btn primary" id="xGo">🔍 Explore</button>
+      </div>
+      <div class="chips" id="xChips"></div>
+    </div>
+
+    <div class="card result" id="xResult" hidden>
+      <div class="result-word" id="xWord"></div>
+      <div class="ipa" id="xIpa"></div>
+      <div class="syl" id="xSyl"></div>
+      <div class="letters" id="xLetters"></div>
+      <p class="note" id="xNote"></p>
+      <div id="xDefs"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="xHear">🔊 Hear it</button>
+        <button class="btn" id="xSlow">🐢 Hear slowly</button>
+        <button class="btn" id="xSpellOut">🔤 Spell it letter by letter</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>ABC: Learning Games for Kids · Learn it. Say it. Spell it. Understand it.</p>
+  <p>Made for children, beginners and teachers. Practice a little every day! 🌱</p>
+</footer>
+
+<div id="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/listen.js"></script>
+<script src="js/voicecmd.js"></script>
+<script src="js/home.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/pronounce.js"></script>
+<script src="js/realvoices.js"></script>
+<script src="js/spell.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/explorer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
