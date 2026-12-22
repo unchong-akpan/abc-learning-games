@@ -5,6 +5,8 @@
 A friendly English pronunciation & spelling practice app for children, beginners,
 and teachers to use in class. Runs in any browser — computer or phone.
 
+**Live demo:** https://abc-learning-games.vercel.app
+
 ## How to run
 
 No build step, no install:
